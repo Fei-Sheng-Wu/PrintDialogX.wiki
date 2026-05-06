@@ -28,21 +28,18 @@ page.Content = panel;
 int width = 32;
 int height = 8;
 WriteableBitmap bitmap = new(width, height, 96, 96, PixelFormats.Bgr32, null);
-byte[] bitmapPixels = new byte[width * height * 4];
+int[] origins = new int[width * height * 4];
 for (int y = 0; y < height; y++)
 {
-    for (int x = 0; x < width; x++)
+    for (int x = 0, i = y * width * 4; x < width; x++, i += 4)
     {
-        int i = y * width * 4 + x * 4;
-        int[] origins = [x, y, x + y];
-
-        for (int j = 0; j < 3; j++)
-        {
-            bitmapPixels[i + j] = (byte)((Math.Sin(origins[j] * 0.4) * 0.5 + 0.5) * 255.0);
-        }
+        origins[i] = x;
+        origins[i + 1] = y;
+        origins[i + 2] = x + y;
     }
 }
-bitmap.WritePixels(new(0, 0, width, height), bitmapPixels, width * 4, 0);
+byte[] pixels = [.. origins.Select(x => (byte)((Math.Sin(x * 0.4) * 0.5 + 0.5) * 255.0))];
+bitmap.WritePixels(new(0, 0, width, height), pixels, width * 4, 0);
 bitmap.Freeze();
 
 // Create an image with nearest-neighbor scaling.
