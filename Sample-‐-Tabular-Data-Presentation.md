@@ -34,7 +34,7 @@ double subcaptionFontSize = 12;
 Brush subcaptionFontColor = Brushes.Gray;
 
 double footerHeight = 28;
-string footerText = "Page {PAGE_CURRENT} / {PAGE_COUNT} with {ROW_COUNT} rows";
+string footerText = "Page {PAGE_CURRENT} / {PAGE_COUNT} with {ROW_COUNT} Rows";
 Typeface footerFontFamily = new("Arial");
 double footerFontSize = 12;
 Brush footerFontColor = Brushes.Black;
@@ -83,7 +83,7 @@ dialog.ShowDialog(async () =>
         // Construct the shared instances of the page-dependent renderer.
         int page = 1;
         DateTime time = DateTime.Now;
-        string textFormatter(string text, TabularPresenterInformation information)
+        string textFormatter(string text, PageInformation information)
         {
             text = text.Replace("{TIME}", time.ToString(CultureInfo.InvariantCulture));
             text = text.Replace("{PAGE_CURRENT}", information.Page.ToString(CultureInfo.InvariantCulture));
@@ -92,7 +92,7 @@ dialog.ShowDialog(async () =>
 
             return text;
         }
-        (double Height, TabularPresenterRenderer Renderer) titleRenderer(TabularPresenterInformation information)
+        (double Height, TabularPresenterRenderer Renderer) titleRenderer(PageInformation information)
         {
             return (captionHeight + subcaptionHeight, context =>
             {
@@ -110,7 +110,7 @@ dialog.ShowDialog(async () =>
                 return context.RowPosition + new Vector(0, captionHeight + subcaptionHeight);
             });
         }
-        (double Height, TabularPresenterRenderer Renderer) footerRenderer(TabularPresenterInformation information)
+        (double Height, TabularPresenterRenderer Renderer) footerRenderer(PageInformation information)
         {
             return (footerHeight, context =>
             {
@@ -144,7 +144,7 @@ dialog.ShowDialog(async () =>
         while (enumerator.MoveNext())
         {
             // Format the page based on the page number.
-            TabularPresenterInformation information = new(page, 0);
+            PageInformation information = new(page, 0);
             (double Height, TabularPresenterRenderer Renderer)? title = null;
             (double Height, TabularPresenterRenderer Renderer)? footer = null;
             switch (page)
@@ -203,10 +203,10 @@ dialog.ShowDialog(async () =>
 });
 ```
 
-#### `TabularPresenterInformation` Implementation
+#### `PageInformation` Implementation
 
 ```c#
-public class TabularPresenterInformation(int page, int capacity)
+private class PageInformation(int page, int capacity)
 {
     public int Page { get; set; } = page;
     public int Capacity { get; set; } = capacity;
