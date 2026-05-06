@@ -1,5 +1,7 @@
 ### Tabular Data Presentation
 
+> A sample demonstration of efficient visualization of paginated tabular data using a custom, specialized `FrameworkElement` to perform the rendering in a lazy-loading manner. Support titles, footers, multi-row headers, and dynamic page layouts, with extensive flexibility for customization.
+
 #### Using Directives
 
 ```c#
