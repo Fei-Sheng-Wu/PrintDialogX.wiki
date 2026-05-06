@@ -6,7 +6,7 @@
 [![.NET Framework](https://img.shields.io/badge/.NET%20Framework-%E2%89%A54.7.2-orange.svg?style=flat-square)](#)
 [![NuGet](https://img.shields.io/nuget/v/PrintDialogX?label=NuGet&style=flat-square&logo=nuget&logoColor=white)](https://www.nuget.org/packages/PrintDialogX)
 [![Downloads](https://img.shields.io/nuget/dt/PrintDialogX?label=Downloads&style=flat-square&logo=nuget&logoColor=white)](https://www.nuget.org/packages/PrintDialogX)
-[![License](https://img.shields.io/github/license/Fei-Sheng-Wu/PrintDialogX?label=License&style=flat-square)](LICENSE.txt)
+[![License](https://img.shields.io/github/license/Fei-Sheng-Wu/PrintDialogX?label=License&style=flat-square)](https://github.com/Fei-Sheng-Wu/PrintDialogX/blob/master/LICENSE.txt)
 [![Sponsor](https://img.shields.io/badge/GitHub%20Sponsors-red.svg?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Fei-Sheng-Wu)
 
 PrintDialogX is a powerful and user-friendly print dialog tailored for modern demands. It supports all essential and advanced features expected from a next-generation print dialog, delivering real-time document previews at lightning speed. Without relying on the built-in controls for document hosting and printing, this next-level print dialog is able to truly take full control over the print pipeline, enabling more thorough customizations and better performance.
