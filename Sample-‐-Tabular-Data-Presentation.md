@@ -219,7 +219,7 @@ private class PageInformation(int page, int capacity)
 public delegate Point TabularPresenterRenderer(TabularPresenterRendererContext context);
 public record TabularPresenterRendererContext(DrawingContext DrawingContext, Size PresenterSize, IEnumerable<object>? Row, int RowIndex, Point RowPosition);
 
-public class TabularPresenter : FrameworkElement
+public class TabularPresenter() : FrameworkElement()
 {
     public TabularPresenterRenderer? TitleRenderer { get; set; } = null;
 
