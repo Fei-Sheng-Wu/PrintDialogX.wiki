@@ -69,7 +69,7 @@ dialog.ShowDialog(async () =>
     // Allow for other UI updates.
     await Dispatcher.Yield();
 
-    // Create an empty document upon starting, and only create the pages when the measured size is available.
+    // Create an empty document upon starting, and construct the pages only when the measured size is available.
     PrintDialogX.PrintDocument document = new();
     document.PrintSettingsChanged += async (sender, e) =>
     {
@@ -217,7 +217,7 @@ private class PageInformation(int page, int capacity)
 
 ```c#
 public delegate Point TabularPresenterRenderer(TabularPresenterRendererContext context);
-public record TabularPresenterRendererContext(DrawingContext DrawingContext, Size PresenterSize, IEnumerable<object>? Row, int RowIndex, Point RowPosition);
+public readonly record struct TabularPresenterRendererContext(DrawingContext DrawingContext, Size PresenterSize, IEnumerable<object>? Row, int RowIndex, Point RowPosition);
 
 public class TabularPresenter() : FrameworkElement()
 {
@@ -305,7 +305,7 @@ public class TabularPresenter() : FrameworkElement()
         // Format the value using a consistent pixels per DIP for printing.
         FormattedText formatted = new(representation ?? string.Empty, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface ?? DEFAULTS.FontFamily, size ?? DEFAULTS.FontSize, color ?? DEFAULTS.FontColor, ppd)
         {
-            MaxTextWidth = bound.Width - (padding ?? 0) * 2,
+            MaxTextWidth = bound.Width - 2 * (padding ?? 0),
             MaxTextHeight = bound.Height,
             TextAlignment = alignment
         };
