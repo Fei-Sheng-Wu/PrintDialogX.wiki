@@ -81,13 +81,14 @@ dialog.ShowDialog(async () =>
         e.IsUpdating = null;
 
         // Construct the shared instances of the page-dependent renderer.
-        int page = 1;
+        int page = 0;
         DateTime time = DateTime.Now;
+
         string textFormatter(string text, PageInformation information)
         {
             text = text.Replace("{TIME}", time.ToString(CultureInfo.InvariantCulture));
             text = text.Replace("{PAGE_CURRENT}", information.Page.ToString(CultureInfo.InvariantCulture));
-            text = text.Replace("{PAGE_COUNT}", (page - 1).ToString(CultureInfo.InvariantCulture));
+            text = text.Replace("{PAGE_COUNT}", page.ToString(CultureInfo.InvariantCulture));
             text = text.Replace("{ROW_COUNT}", information.Capacity.ToString(CultureInfo.InvariantCulture));
 
             return text;
@@ -143,6 +144,8 @@ dialog.ShowDialog(async () =>
         using IEnumerator<IEnumerable<object>> enumerator = data.GetEnumerator();
         while (enumerator.MoveNext())
         {
+            page++;
+
             // Format the page based on the page number.
             PageInformation information = new(page, 0);
             (double Height, TabularPresenterRenderer Renderer)? title = null;
@@ -191,7 +194,6 @@ dialog.ShowDialog(async () =>
                     FooterRenderer = footer?.Renderer
                 }
             });
-            page++;
 
             await Dispatcher.Yield();
         }
